@@ -281,37 +281,39 @@ const { board, radar } = buildRadar(snapshot);
 writeFileSync(outputPath, JSON.stringify({ rows: board }, null, 2));
 writeFileSync(dataPath, `window.TOKEN_DATA = ${JSON.stringify(radar)};`);
 
-if (existsSync('./dashboard')) {
+const repoDir = __dirname;
+
+if (existsSync(join(repoDir, 'dashboard'))) {
   const dashboardDir = join(outputDir, 'dashboard');
   if (!existsSync(dashboardDir)) {
     mkdirSync(dashboardDir, { recursive: true });
   }
   
-  if (existsSync('./dashboard/index.html')) {
-    const html = readFileSync('./dashboard/index.html', 'utf8');
+  if (existsSync(join(repoDir, 'dashboard/index.html'))) {
+    const html = readFileSync(join(repoDir, 'dashboard/index.html'), 'utf8');
     writeFileSync(join(dashboardDir, 'index.html'), html);
   }
   
-  if (existsSync('./dashboard/app.css')) {
-    const css = readFileSync('./dashboard/app.css', 'utf8');
+  if (existsSync(join(repoDir, 'dashboard/app.css'))) {
+    const css = readFileSync(join(repoDir, 'dashboard/app.css'), 'utf8');
     writeFileSync(join(dashboardDir, 'app.css'), css);
   }
   
-  if (existsSync('./dashboard/app.js')) {
-    const js = readFileSync('./dashboard/app.js', 'utf8');
+  if (existsSync(join(repoDir, 'dashboard/app.js'))) {
+    const js = readFileSync(join(repoDir, 'dashboard/app.js'), 'utf8');
     writeFileSync(join(dashboardDir, 'app.js'), js);
   }
 }
 
-if (existsSync('./screenshots')) {
+if (existsSync(join(repoDir, 'screenshots'))) {
   const screenshotsDir = join(outputDir, 'screenshots');
   if (!existsSync(screenshotsDir)) {
     mkdirSync(screenshotsDir, { recursive: true });
   }
   
-  for (const screenshot of readdirSync('./screenshots').sort()) {
+  for (const screenshot of readdirSync(join(repoDir, 'screenshots')).sort()) {
     if (!/\.(png|jpe?g)$/i.test(screenshot) || screenshot.startsWith('.')) continue;
-    const src = join('./screenshots', screenshot);
+    const src = join(repoDir, 'screenshots', screenshot);
     if (existsSync(src)) {
       const content = readFileSync(src);
       writeFileSync(join(screenshotsDir, screenshot), content);
