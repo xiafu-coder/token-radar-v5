@@ -344,7 +344,7 @@
         el('div', null, el('span', { text: 'Growth multiplier' }), el('b', { class: 'num', text: String(row.growth_multiplier) })),
         el('div', null, el('span', { text: 'Age multiplier' }), el('b', { class: 'num', text: String(row.age_multiplier) })),
         el('div', null, el('span', { text: 'TVL quality' }), el('b', { class: 'num', text: String(row.tvl_quality) })),
-        el('div', null, el('span', { text: 'Uncertainty range' }), el('b', { class: 'num', text: fmtUsd(row.band_low) + '–' + fmtUsd(row.band_high) }}),
+        el('div', null, el('span', { text: 'Uncertainty range' }), el('b', { class: 'num', text: fmtUsd(row.band_low) + '–' + fmtUsd(row.band_high) })),
         el('div', null, el('span', { text: 'Implied value' }), el('b', { class: 'num', text: fmtUsd(row.implied_value_usd) }))
       ),
       el('p', { class: 'sub', text: 'Model ' + DATA.model_version + ': the same function scores every protocol. The page recomputes this row as ' + fmtUsd(impliedOf(row, DATA.model)) + (impliedOf(row, DATA.model) === row.implied_value_usd ? ', the same number board.json carries.' : ', which differs from the board: the data would be stale.') + ' This is an estimate, not a price.' })
