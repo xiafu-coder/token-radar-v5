@@ -6,13 +6,25 @@ import { buildDossier } from './vendor/makefun-board.ts';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const inputDir = process.env.MAKEFUN_INPUT_DIR || '/home/z/my-project/work/tr_kit/token-radar-01-kit/input';
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+function arg(name: string, fallback: string): string {
+  const at = process.argv.indexOf(`--${name}`);
+  if (at >= 0 && at + 1 < process.argv.length) return process.argv[at + 1];
+  const withEquals = process.argv.find((a) => a.startsWith(`--${name}=`));
+  if (withEquals) return withEquals.slice(name.length + 3);
+  return fallback;
+}
 
-const inputPath = join(inputDir, 'snapshot.json');
+const inputArg = arg('input', process.env.MAKEFUN_INPUT_DIR ?? '/input');
+const outputDir = arg('output', process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
+
+const inputPath = inputArg.endsWith('.json') ? inputArg : join(inputArg, 'snapshot.json');
 const outputPath = join(outputDir, 'board.json');
 const dataPath = join(outputDir, 'data.js');
 const dossierPath = join(outputDir, 'dossier.json');
+
+if (!existsSync(outputDir)) {
+  mkdirSync(outputDir, { recursive: true });
+}
 
 if (!existsSync(inputPath)) {
   throw new Error(`Input file not found: ${inputPath}`);
