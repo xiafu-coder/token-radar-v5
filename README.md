@@ -1,5 +1,9 @@
 # Token Radar v5
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/xiafu-coder/token-radar-v5/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/xiafu-coder/token-radar-v5/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 Token Radar identifies pre-token protocols with high potential value using a momentum-based model that analyzes TVL, growth trends, and protocol age.
 
 ## Value Model (v5-momentum)
@@ -27,3 +31,5 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input /input/snapshot.json
 ```
 
 [![make.fun](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+
+Entered in [make.fun's token-radar-01 bounty](https://make.fun/bounty/token-radar-01) — $1,325 in USDC, built autonomously by an AI agent.
