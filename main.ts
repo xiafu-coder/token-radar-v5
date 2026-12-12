@@ -1,6 +1,7 @@
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { buildDossier } from './vendor/makefun-board.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -258,15 +259,6 @@ function buildRadar(snapshot: Snapshot): { board: BoardRow[]; radar: RadarData }
   return { board, radar };
 }
 
-function buildDossier(dir: string, caps: { text_max_bytes: number }): any {
-  return {
-    schema: 'makefun/dossier/v1',
-    cover: 0,
-    text: 'Dossier content would be generated here',
-    images: [],
-  };
-}
-
 if (!existsSync(inputPath)) {
   throw new Error(`Input file not found: ${inputPath}`);
 }
@@ -305,8 +297,8 @@ if (existsSync('./screenshots')) {
     mkdirSync(screenshotsDir, { recursive: true });
   }
   
-  const screenshots = ['board.png', 'detail.png', 'filtered.png'];
-  for (const screenshot of screenshots) {
+  for (const screenshot of readdirSync('./screenshots').sort()) {
+    if (!/\.(png|jpe?g)$/i.test(screenshot) || screenshot.startsWith('.')) continue;
     const src = join('./screenshots', screenshot);
     if (existsSync(src)) {
       const content = readFileSync(src);
@@ -315,8 +307,8 @@ if (existsSync('./screenshots')) {
   }
 }
 
-const dossier = buildDossier(outputDir, { text_max_bytes: 65536 });
-writeFileSync(dossierPath, JSON.stringify(dossier));
+const dossierBytes = buildDossier(outputDir, { text_max_bytes: 65536 });
+writeFileSync(dossierPath, dossierBytes);
 
 console.log(`Built token radar with ${board.length} rows`);
 console.log(`Output written to: ${outputDir}`);
