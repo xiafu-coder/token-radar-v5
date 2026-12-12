@@ -1,15 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
-<link rel="stylesheet" href="app.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Launch Radar</title>
+    <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
-<script src="../data.js"></script>
-<script src="app.js"></script>
+    <div id="app">
+        <header class="hud">
+            <h1>Token Launch Radar</h1>
+            <div class="totals">
+                <span id="watchlist-count">0</span> protocols on watchlist
+                <span id="board-count">0</span> total protocols ranked
+                <span id="early-count">0</span> early radar discoveries
+                <span id="live-count">0</span> live tokens tracked
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="filters">
+                <select id="category-filter">
+                    <option value="">All Categories</option>
+                </select>
+                <select id="chain-filter">
+                    <option value="">All Chains</option>
+                </select>
+                <input type="search" id="search" placeholder="Search protocols...">
+            </div>
+            <div class="sort">
+                <label>Sort by:</label>
+                <select id="sort-select">
+                    <option value="implied">Implied Value</option>
+                    <option value="tvl">TVL</option>
+                    <option value="growth">7-Day Growth</option>
+                    <option value="age">Protocol Age</option>
+                </select>
+            </div>
+        </div>
+
+        <main>
+            <table id="board">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Protocol</th>
+                        <th>Chain</th>
+                        <th>Category</th>
+                        <th>Implied Value</th>
+                        <th>Uncertainty Band</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </main>
+
+        <div id="detail-panel" class="detail-panel">
+            <div class="detail-header">
+                <h2 id="detail-name"></h2>
+                <button id="close-detail" aria-label="Close detail panel">&times;</button>
+            </div>
+            <div class="detail-content"></div>
+        </div>
+
+        <footer class="methodology">
+            <h3>Methodology</h3>
+            <div class="methodology-content">
+                <p>Implied value = TVL × 0.25 × (1 + growth_weight × growth_pct/100) × maturity_multiplier</p>
+                <p>Growth is clamped between -60% and 120%. Maturity increases with protocol age.</p>
+                <p>Farm plans are generated based on protocol category, TVL, and age.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
